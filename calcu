@@ -1,4 +1,6 @@
-# Calculadora simple en Python
+# Calculadora mejorada en Python
+
+import math
 
 def sumar(a, b):
     return a + b
@@ -14,17 +16,33 @@ def dividir(a, b):
         return "Error: no se puede dividir entre cero."
     return a / b
 
-print("=== Calculadora simple ===")
+def potencia(a, b):
+    return a ** b
+
+def raiz_cuadrada(a):
+    if a < 0:
+        return "Error: no se puede sacar raíz cuadrada de un número negativo."
+    return math.sqrt(a)
+
+print("=== Calculadora mejorada ===")
 print("Operaciones disponibles:")
 print("1. Sumar")
 print("2. Restar")
 print("3. Multiplicar")
 print("4. Dividir")
+print("5. Potencia (a^b)")
+print("6. Raíz cuadrada")
 
-opcion = input("Elige una opción (1-4): ")
+opcion = input("Elige una opción (1-6): ")
 
-num1 = float(input("Ingresa el primer número: "))
-num2 = float(input("Ingresa el segundo número: "))
+if opcion in ["1", "2", "3", "4", "5"]:
+    num1 = float(input("Ingresa el primer número: "))
+    num2 = float(input("Ingresa el segundo número: "))
+elif opcion == "6":
+    num1 = float(input("Ingresa el número: "))
+else:
+    print("Opción no válida.")
+    exit()
 
 if opcion == "1":
     print("Resultado:", sumar(num1, num2))
@@ -34,5 +52,7 @@ elif opcion == "3":
     print("Resultado:", multiplicar(num1, num2))
 elif opcion == "4":
     print("Resultado:", dividir(num1, num2))
-else:
-    print("Opción no válida.")
+elif opcion == "5":
+    print("Resultado:", potencia(num1, num2))
+elif opcion == "6":
+    print("Resultado:", raiz_cuadrada(num1))
